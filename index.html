@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+    <meta charset="UTF-8">
+    <title>Entre Píxeles y Controles</title>
+    <link rel="stylesheet" type="text/css" href="formato.css">
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="linea-de-tiempo-consolas.html">Consolas</a></li>
+                <li><a href="linea-de-tiempo-videojuegos.html">Videojuegos</a></li>
+                <li><a href="videojuegos.html">Píxeles de la semana</a></li>
+            </ul>
+        </nav>
+        <img id="cabeza" src="Portada.png" alt="Portada del sitio">
+        
+        <h1>Entre Píxeles y Controles</h1>
+           <h2>Consolas, videojuegos y momentos que cambiaron la historia</h2>
+           
+           <p>Bienvenido a Entre Píxeles y Controles, un viaje por el fascinante mundo de los videojuegos. Cruza entre generaciones, consolas y aventuras para descubrir cómo pequeños píxeles dieron origen a historias inolvidables y experiencias que marcaron a millones de jugadores alrededor del mundo. Lo que comenzó como simples experimentos tecnológicos evolucionó con el tiempo hasta convertirse en una de las formas de entretenimiento más influyentes y apasionantes de la actualidad.</p>
+           <p>A lo largo de este recorrido podrás explorar la evolución de los videojuegos, conocer los títulos más destacados y descubrir las consolas que marcaron distintas épocas. Desde los primeros juegos arcade y los clásicos que definieron generaciones, hasta las innovaciones modernas que transformaron la manera de jugar, cada etapa representa un avance importante dentro de la historia gamer. Detrás de cada videojuego existe una historia, una idea y un momento que dejó huella en millones de personas.</p>
+           <p>La evolución de los videojuegos es una historia que mezcla creatividad, tecnología y cultura. Comenzó en la década de 1950–1970 con experimentos muy simples en computadoras académicas, donde juegos como Pong marcaron el inicio de la industria. Eran gráficos básicos, casi abstractos, pero demostraron que jugar en pantalla podía ser entretenido y adictivo.</p>
+           <p>En los años 80, los videojuegos llegaron a los hogares gracias a consolas como la Atari y la NES de Nintendo. Aquí nacieron personajes icónicos como Mario y Donkey Kong, y los juegos empezaron a tener más estructura, niveles y objetivos claros. Fue la época en la que los videojuegos se volvieron parte de la cultura popular.</p>
+           <p>Durante los años 90, el salto fue enorme: llegó el 3D. Consolas como la PlayStation y la Nintendo 64 transformaron por completo la experiencia de juego, permitiendo mundos más grandes y realistas. También aparecieron géneros que siguen siendo populares hoy, como los juegos de aventura en 3D, los shooters y los RPG.</p>
+           <p>En los 2000, los videojuegos se volvieron más complejos y cinematográficos. Las historias empezaron a tener un papel muy importante, y los gráficos alcanzaron un nivel mucho más realista. Además, el juego en línea comenzó a crecer, conectando a jugadores de todo el mundo.</p>
+           <p>Hoy en día, los videojuegos son una de las industrias más grandes del entretenimiento. Existen juegos en consola, PC, móviles y realidad virtual. También han evolucionado hacia experiencias sociales, competitivas y hasta profesionales con los esports. La inteligencia artificial, el ray tracing y la nube están marcando la nueva etapa de esta evolución.</p>
+           <p>Entre píxeles, controles y mundos digitales, esta página te invita a viajar a través del tiempo para revivir momentos icónicos y conocer cómo la creatividad, la tecnología y la imaginación dieron forma al universo gamer que conocemos hoy. Prepárate para explorar, descubrir y aprender sobre una historia que continúa evolucionando con cada nueva generación.</p>
+           
+           <div class="botones">
+            <a href="linea-de-tiempo-consolas.html"><button class="boton">Consolas que cambiaron la historia</button></a>
+           <a href="linea-de-tiempo-videojuegos.html"><button class="boton">Videojuegos que hicieron historia</button></a>
+           </div>
+
+           <p>Tu recorrido por la historia aún no termina. Estás a punto de cruzar a nuevos mundos y descubrir videojuegos que cambiaron la industria para siempre. Haz clic en las imágenes y visita páginas de creadores y títulos destacados para conocer más sobre su historia, su impacto y el legado que dejaron en el universo gamer. ¡La siguiente aventura te espera al otro lado!</p>
+           
+           <div class="carrusel">
+           <button class="prev" onclick="mover(-1)">❮</button>
+           <div class="imagenes">
+           
+           <a href="https://www.nintendo.com/es-mx/" target="_blank"><img src="Nintendo.png" alt="Nintendo" class="slide"></a>
+           <a href="https://www.sega.com/es" target="_blank"><img src="Sega.png" alt="Sega" class="slide"></a>
+           <a href="https://www.playstation.com/es-mx/" target="_blank"><img src="Sony.png" alt="Sony" class="slide"></a>
+           <a href="https://www.ea.com/es-mx" target="_blank"><img src="EA.png" alt="EA" class="slide"></a>
+           <a href="https://www.xbox.com/es-MX/" target="_blank"><img src="XBOX.png" alt="Xbox" class="slide"></a>
+           <a href="https://www.rockstargames.com/mx/" target="_blank"><img src="Rockstar.png" alt="Rockstar" class="slide"></a>
+           <a href= "https://www.ubisoft.com/es-mx/" target="_blank"><img src="Ubisoft.png" alt="Ubisoft" class="slide"></a>
+           </div>
+           <button class="next" onclick="mover(1)">❯</button>
+          </div>
+        <script>
+        let indice=0;
+        mostrar(indice);
+        function mover(n){
+        indice += n;
+        let slides=document.getElementsByClassName("slide");
+        if(indice>=slides.length){
+        indice=0;
+      }
+       if(indice<0){
+       indice=slides.length-1;
+      }
+      mostrar(indice);
+      }
+      function mostrar(n){
+      let slides=document.getElementsByClassName("slide");
+      for(let i=0;i<slides.length;i++){
+      slides[i].style.display="none";
+      }
+     slides[n].style.display="block";
+     }
+    </script>
+    <p id="iniciales">D E F G</p>
+    </body> 
+</html>
